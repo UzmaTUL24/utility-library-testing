@@ -1,0 +1,32 @@
+
+# Continuous integration workflow for the utility library.
+
+name: Utility Library CI
+
+# Run automatically whenever changes are pushed.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository files.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Configure the Node.js environment.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+
+      # Install dependencies from package-lock.json.
+      - name: Install dependencies
+        run: npm ci
+
+      # Execute unit tests and display results.
+      - name: Run unit tests
+        run: npm test
