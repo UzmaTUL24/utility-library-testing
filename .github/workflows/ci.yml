@@ -1,9 +1,9 @@
 
-# Continuous integration workflow for the utility library.
+# Continuous integration and code coverage workflow.
 
 name: Utility Library CI
 
-# Run automatically whenever changes are pushed.
+# Run automatically on pushes and pull requests.
 on:
   push:
   pull_request:
@@ -15,11 +15,11 @@ jobs:
     steps:
       # Download the repository files.
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Configure the Node.js environment.
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22.14.0'
 
@@ -27,6 +27,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Execute unit tests and display results.
-      - name: Run unit tests
-        run: npm test
+      # Run unit tests and generate coverage reports.
+      - name: Run unit tests with coverage
+        run: npm run coverage
+
+      # Upload coverage results to Coveralls.
+      - name: Upload coverage to Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: coverage/lcov.info
